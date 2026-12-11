@@ -56,7 +56,6 @@ public void addCommonData(Model model , Principal principal){
 		System.out.println("UserName   " + userName);
 		//get the user using username(Email)
 		User user = userRepository.getUserByUserName(userName);
-		System.out.println("USER" + user);
 		model.addAttribute("user",user);
 
 
@@ -119,14 +118,13 @@ public void addCommonData(Model model , Principal principal){
 			}
 	
 			
-			user.getContacts().add(contact);
 			contact.setUser(user);
-			this.userRepository.save(user);
+			this.contactRepository.save(contact);
 
 			
 
 			
-			 session.setAttribute("message", new Message("Contact is Added Successfully!!", "success"));
+			 session.setAttribute("message", new Message("Contact is Added Successfully!!", "alert-success"));
 			
 
 			
@@ -134,11 +132,10 @@ public void addCommonData(Model model , Principal principal){
 		}catch (Exception e) {
 			System.out.println("ERROR" + e.getMessage());
 			e.printStackTrace();
-			session.setAttribute("message", new Message("Something went wrong !! please try again !!", "danger"));
+			session.setAttribute("message", new Message("Something went wrong !! please try again !!", "alert-danger"));
 		}
 		
-	
-		return "normal/add_contact_form";
+		return "redirect:/user/add-contact";
 		
 	}
 

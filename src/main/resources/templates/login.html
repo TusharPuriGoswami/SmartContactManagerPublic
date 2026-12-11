@@ -1,4 +1,64 @@
 <!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::Layout(~{::section})}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+</head>
+<body>
+<section>
+  <div class="container">
+    <div class="raw">
+      <div class="col-md-8 offset-md-2">
+        <div class="my-card">
+          <div class="container text-center">
+            <img style="width: 80px;" th:src="@{/img/membership.png}" alt="">
+          </div>
+          <h1 class="text-center">Login Here</h1>
+
+          <div th:if="${message}" th:classappend="${message.type}" class="alert" role="alert">
+            <p class="text-center mb-0" th:text="${message.content}"></p>
+          </div>
+          <div th:if="${param.error}" class="alert alert-danger" role="alert">
+            Invalid username and password
+          </div>
+          <div th:if="${param.logout}" class="alert alert-success" role="alert">
+            You have been logged out
+          </div>
+          <div th:if="${param.change}" class="alert alert-success" role="alert">
+            <p class="text-center mb-0" th:text="${param.change}"></p>
+            <th:block th:text="${@sessionHelper.removeMessageFromSession()}"></th:block>
+          </div>
+
+          <form id="login-form" th:action="@{/dologin}" method="post">
+            <div class="form-group">
+              <label for="username">Enter Your Email</label>
+              <input required type="email" name="username" id="username" class="form-control" placeholder="Enter Here">
+            </div>
+            <div class="form-group">
+              <label for="password">Enter Your Password</label>
+              <input required type="password" name="password" id="password" class="form-control" placeholder="Enter Here">
+            </div>
+            <div class="text-center">
+              <button type="submit" class="btn bg-primary text-white">Login</button>
+            </div>
+            <div class="text-center mt-3">
+              <a class="text-muted" th:href="@{/forgot}">Forgot password?</a>
+            </div>
+            <div class="d-flex align-items-center justify-content-center mt-3">
+              <span class="mr-2">Don't have an account?</span>
+              <a class="btn btn-outline-danger" th:href="@{/signup}">Create new</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>
+<!--
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org" 
  th:replace="base::Layout(~{::section})"> 
 <head>
@@ -103,53 +163,56 @@
                           <h4 class="mt-1 mb-5 pb-1">SmartContactManager</h4>
                       </div>
                   <div th:if="${param.error}" class="alert alert-danger">
-                    Invalid username and password
-              </div>
-              <div th:if="${param.logout}" class="alert alert-success">
-                You have been logged out    
-          </div>
 
-                        <div  data-mdb-input-init class="form-outline">
-                            <label  for="username">Enter your Email</label>
-                          <input type="email" id="username" name="username"  class="form-control"
-                            placeholder=" Enter here" />
-                          
-                        </div>
-      
-                        <div style="padding-top: 20px;" data-mdb-input-init class="form-outline mb-4">
-                            <label for="password">Enter your password</label>
-                          <input type="password" id="password" name="password"  class="form-control" placeholder="Enter here" />
-                         
-                        </div>
-      
-                        <div class="text-center pt-1 mb-5 pb-1">
-                          <button data-mdb-button-init data-mdb-ripple-init class="btn btn-primary btn-block fa-lg gradient-custom-2 mb-3" type="submit">Log
-                            in</button>
-                          <a class="text-muted" th:href= "@{/forgot}" href="#!">Forgot password?</a>
-                        </div>
-      
-                        <div class="d-flex align-items-center justify-content-center pb-4">
-                          <p style="margin-right: 30px;" class="mb-0 me-10">Don't have an account   </p>
-                          <a href="/signup"> <button  type="button" data-mdb-button-init data-mdb-ripple-init class="btn btn-outline-danger">Create new</button></a>
-                         
-                        </div>
-      
-                      
-      
-                    </form>
-                    </div>
-                  </div>
-                  <div class="col-lg-6 d-flex align-items-center gradient-custom-2">
-                    <div class="text-white px-3 py-4 p-md-5 mx-md-4">
-                      <h4 class="mb-4">Welcome to the Smart Contact Manager</h4>
-                      <p class="small mb-0">A smart contact manager is an application that efficiently organizes, manages, and tracks user contacts with advanced features like categorization, security, and data handling.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>    -->      
-</body>
-</html>
+                            <div class="container">
+                              <div class="raw">
+                                <div class="col-md-8 offset-md-2">
+                                  <div class="my-card">
+                                    <div class="container text-center">
+                                      <img style="width: 80px;" th:src="@{/img/membership.png}" alt="">
+                                    </div>
+                                    <h1 class="text-center">Login Here</h1>
+
+                                    <div th:if="${message}" th:classappend="${message.type}" class="alert" role="alert">
+                                      <p class="text-center mb-0" th:text="${message.content}"></p>
+                                    </div>
+                                    <div th:if="${param.error}" class="alert alert-danger" role="alert">
+                                      Invalid username and password
+                                    </div>
+                                    <div th:if="${param.logout}" class="alert alert-success" role="alert">
+                                      You have been logged out
+                                    </div>
+                                    <div th:if="${param.change}" class="alert alert-success" role="alert">
+                                      <p class="text-center mb-0" th:text="${param.change}"></p>
+                                      <th:block th:text="${@sessionHelper.removeMessageFromSession()}"></th:block>
+                                    </div>
+
+                                    <form id="login-form" th:action="@{/dologin}" method="post">
+                                      <div class="form-group">
+                                        <label for="username">Enter Your Email</label>
+                                        <input required type="email" name="username" id="username" class="form-control" placeholder="Enter Here">
+                                      </div>
+                                      <div class="form-group">
+                                        <label for="password">Enter Your Password</label>
+                                        <input required type="password" name="password" id="password" class="form-control" placeholder="Enter Here">
+                                      </div>
+                                      <div class="text-center">
+                                        <button type="submit" class="btn bg-primary text-white">Login</button>
+                                      </div>
+                                      <div class="text-center mt-3">
+                                        <a class="text-muted" th:href="@{/forgot}">Forgot password?</a>
+                                      </div>
+                                      <div class="d-flex align-items-center justify-content-center mt-3">
+                                        <span class="mr-2">Don't have an account?</span>
+                                        <a class="btn btn-outline-danger" th:href="@{/signup}">Create new</a>
+                                      </div>
+                                    </form>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+
+                          </section>
+                          </body>
+                          </html>
+-->

@@ -31,3 +31,21 @@ build/
 
 ### VS Code ###
 .vscode/
+
+
+# Environment variables
+.env
+.env.*
+
+# Render configuration containing database credentials
+src/main/resources/application-render.properties
+
+# Local database files
+data/
+*.mv.db
+*.trace.db
+
+# Database credentials
+src/main/resources/application-local.properties
+tidb-ca.pem
+tidb-ca.pem.txt

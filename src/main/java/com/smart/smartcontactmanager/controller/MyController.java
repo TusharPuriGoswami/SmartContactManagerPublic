@@ -108,7 +108,7 @@ try {
 
     model.addAttribute("user", new User());
     session.setAttribute("message", new Message("Successfully Registered!", "alert-success"));
-    return "redirect:/signup";
+    return "redirect:/signin";
 
 
 }
@@ -130,8 +130,13 @@ catch (Exception e) {
 
 
 @GetMapping("/signin")
-public String customLogin(Model model){
+public String customLogin(Model model, HttpSession session){
     model.addAttribute("title" , "Login page");
+    Message message = (Message) session.getAttribute("message");
+    if (message != null) {
+        model.addAttribute("message", message);
+        session.removeAttribute("message");
+    }
     return "login";
 }
 
